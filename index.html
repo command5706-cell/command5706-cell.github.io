@@ -3654,4 +3654,13 @@ window.addEventListener('resize',()=>{if(dlg.open)track.scrollLeft=cur()*track.c
 @media(max-width:800px){.st-sub{margin-top:28px;padding:0}.st-sub br{display:none}.st-dl{margin:-8px 0 0}}
 @media(max-width:600px){.st-dl>div{grid-template-columns:1fr}}
 </style>
+<style id="scroll-anim-style">
+@media(prefers-reduced-motion:no-preference){
+.wk-in{opacity:0;transform:translateY(56px)}
+.wk-in.on{opacity:1;transform:none;transition:opacity .8s ease var(--d,0ms),transform .9s cubic-bezier(.22,1,.36,1) var(--d,0ms),border-color .3s}
+.wk-in.done{transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.wk-card.wk-in.done:hover{transform:translateY(-4px)}
+}
+</style>
+<script id="scroll-anim">(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;const els=[...document.querySelectorAll('#works .wk-cat-head,#works .wk-card')];const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);t.classList.add('on');setTimeout(()=>t.classList.add('done'),1300);}),{rootMargin:'0px 0px -12% 0px'});els.forEach(t=>{if(t.classList.contains('wk-card')){const l=t.offsetLeft-t.parentElement.offsetLeft;t.style.setProperty('--d',Math.round(l/Math.max(1,t.offsetWidth))*110+'ms');}t.classList.add('wk-in');io.observe(t);});})();</script>
 </body></html>
